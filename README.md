@@ -1,25 +1,59 @@
-# Turnuva ve Lig Yöneticisi
+# Omni: Tournament & League Manager
 
-## Çalıştırma
+**A web app for creating and running football-style tournaments and leagues: set up teams and squads, play through fixtures, and manage transfers, all in the browser.**
 
-Node.js 22.5 veya daha yenisi gerekir (`node:sqlite`).
+🏆 **Live Demo:** [omni-production-ae54e0f8.up.railway.app](https://omni-production-ae54e0f8.up.railway.app)
+
+Omni (Turnuva & Lig Yöneticisi Pro) lets you set up a tournament or league in a few steps, define teams and their squads, and follow standings and matches through the season, with transfers, facilities, and automatic season calendars built in.
+
+## Features
+
+- **Three competition formats:** League, Knockout, and Group tournament, with configurable team counts (e.g. 8, 16, 32), rounds, and points for win/draw/loss.
+- **Teams and squads:** define teams, edit 32-player starting squads, and keep a saved team pool for reuse.
+- **Transfer center:** buy and sell players between teams, plus facility upgrades that affect team progress.
+- **Player development (GEN):** automatic (age + facilities) or manual rating management.
+- **Season tools:** automatic season calendar, end-of-season screen, and new seasons with the same or different teams.
+- **Sharing, backup, and restore:** share tournaments with other accounts and back up or restore saved data.
+- **Accounts:** registration with email verification, login, password reset, and optional two-factor authentication (TOTP).
+- **Online hub:** online leagues, a pack shop, player club, and player market, with role-based moderation and an admin panel.
+- **7 languages:** Turkish, English, Spanish, Russian, Dutch, German, and Azerbaijani, plus selectable country themes.
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Backend | Node.js (22.5+), plain `node:http` server |
+| Frontend | Single-page HTML/CSS/JavaScript app (`tour-maker.html`) |
+| Database | SQLite locally, or Turso (libSQL) in the cloud via `@libsql/client` |
+| Email | Nodemailer (SMTP) or the Brevo transactional email API |
+| Security | scrypt password hashing, session cookies, TOTP 2FA, rate limiting |
+| Deployment | Render (`render.yaml`) + Turso |
+| Testing | Node.js built-in test runner (`node --test`) |
+
+## Run Locally
 
 ```bash
+git clone https://github.com/tensai-61/omni.git
+cd omni
 npm install
 cp .env.example .env
 npm start
 ```
 
-Uygulama varsayılan olarak `http://127.0.0.1:3000` adresinde açılır. `TURSO_DATABASE_URL` ve `TURSO_AUTH_TOKEN` birlikte tanımlıysa veri Turso üzerinde tutulur; ikisi de boşsa yerel SQLite dosyası kullanılır. Buluta alma adımları `DEPLOY.md` dosyasındadır. Ortam değişkenlerinin adları `.env.example` dosyasındadır; değerler repoya yazılmaz.
+The app opens at [http://127.0.0.1:3000](http://127.0.0.1:3000) by default. If `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are both set, data is stored in Turso; otherwise a local SQLite file is used. Environment variable names are listed in [`.env.example`](.env.example).
 
-## Ters vekil
+Behind a reverse proxy, set `TRUST_PROXY=1`. Cloud deployment steps are in [DEPLOY.md](DEPLOY.md).
 
-**Ters vekil arkasında `TRUST_PROXY=1` zorunludur.** Aksi halde bütün istekler tek bir soket IP'si (çoğunlukla vekilin adresi) gibi görünür. Hız sınırları ve doğrulama kotası herkes için ortak olur; bir kişi diğerlerinin doğrulamasını kilitleyebilir.
+Run the tests with:
 
-`TRUST_PROXY=1` iken istemci adresi `X-Forwarded-For` başlığının **en sağındaki** geçerli adrestir. Soldaki değer istemciden gelebilir, kullanılmaz. Aynı bayrak, vekilin eklediği `X-Forwarded-Proto: https` değerinin HTTPS sayılması için de gerekir.
+```bash
+npm test
+```
 
-Hız sınırları IP ve e-posta bazındadır; herkes için ortak bir sayaç yoktur. Çok büyük bir botnet yine de scrypt kuyruğunu meşgul edebilir. Bu durumda meşru kullanıcı ara sıra kısa bir ret görebilir; tek bir IP kuyruğun tamamını tutamaz.
+## License
 
-## Lisans
+See [LICENSE](LICENSE). The software belongs to WTS STUDIOS; see the license for permitted use.
 
-Kullanım koşulları kökteki `LICENSE` dosyasındadır. Yazılım WTS STUDIOS’a aittir; kişisel ve ticari olmayan, değiştirilmemiş kullanım dışında yazılı izin gerekir.
+---
+
+**Built by WTS STUDIOS.**
